@@ -1,0 +1,8 @@
+namespace Seyal.Domain.Constants;
+
+public static class AppRoles
+{
+    public const string Admin = "Admin";
+    public const string HrManager = "HR Manager";
+    public const string Employee = "Employee";
+}

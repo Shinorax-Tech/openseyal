@@ -1,0 +1,37 @@
+export const PERMISSIONS = {
+  'approvals.manage': 'approvals.manage',
+  'approvals.override': 'approvals.override',
+  'role_assignments.manage': 'role_assignments.manage',
+  'announcements.manage': 'announcements.manage',
+  'leaves.read': 'leaves.read',
+  'leaves.approve': 'leaves.approve',
+  'leaves.manage': 'leaves.manage',
+  'employees.read': 'employees.read',
+  'employees.manage': 'employees.manage',
+  'resignations.read': 'resignations.read',
+  'resignations.approve': 'resignations.approve',
+  'resignations.manage': 'resignations.manage',
+  'organization.manage': 'organization.manage',
+  'departments.manage': 'departments.manage',
+  'designations.manage': 'designations.manage',
+  'attendance.read': 'attendance.read',
+  'attendance.manage': 'attendance.manage',
+  'public_holidays.manage': 'public_holidays.manage',
+  'payroll.read': 'payroll.read',
+  'payroll.manage': 'payroll.manage',
+  'payroll.approve': 'payroll.approve',
+  'payroll.run': 'payroll.run',
+  'pay_deductions.manage': 'pay_deductions.manage',
+  'tax_declarations.approve': 'tax_declarations.approve',
+  'reimbursements.read': 'reimbursements.read',
+  'reimbursements.approve': 'reimbursements.approve',
+  'reimbursements.manage': 'reimbursements.manage',
+  'roles.manage': 'roles.manage',
+  'audit_logs.read': 'audit_logs.read',
+  'notification_templates.manage': 'notification_templates.manage',
+  'branch_notifications.manage': 'branch_notifications.manage',
+} as const;
+
+export type PermissionKey = keyof typeof PERMISSIONS;
+export type PermissionCode = (typeof PERMISSIONS)[PermissionKey];
+export type Permission = PermissionKey | PermissionCode;

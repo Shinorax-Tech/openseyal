@@ -1,0 +1,60 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "Seyal HRMS",
+  "version": "0.1.0",
+  "identifier": "com.shinorax.openseyal.hrms",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:5173",
+    "beforeDevCommand": "bun run dev",
+    "beforeBuildCommand": "bun run build"
+  },
+  "app": {
+    "enableGTKAppId": true,
+    "windows": [
+      {
+        "title": "Open Seyal",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 960,
+        "minHeight": 640,
+        "resizable": true,
+        "fullscreen": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost http://localhost:5048 ws://localhost:5173 https://api.seyal.shinorax.com https://clerk.accounts.dev https://*.clerk.accounts.dev https://clerk.com https://*.clerk.com; img-src 'self' asset: http://asset.localhost data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-src 'self' https://clerk.accounts.dev https://*.clerk.accounts.dev https://clerk.com https://*.clerk.com; form-action 'self' https://clerk.accounts.dev https://*.clerk.accounts.dev https://clerk.com https://*.clerk.com; object-src 'none'; base-uri 'self'"
+    }
+  },
+  "plugins": {
+    "deep-link": {
+      "desktop": { "schemes": ["openseyal"] }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "android": {
+      "debugApplicationIdSuffix": ".debug"
+    },
+    "linux": {
+      "deb": {
+        "files": {
+          "/usr/share/applications/com.shinorax.openseyal.hrms.desktop": "linux/com.shinorax.openseyal.hrms.desktop"
+        }
+      },
+      "rpm": {
+        "files": {
+          "/usr/share/applications/com.shinorax.openseyal.hrms.desktop": "linux/com.shinorax.openseyal.hrms.desktop"
+        }
+      }
+    }
+  }
+}

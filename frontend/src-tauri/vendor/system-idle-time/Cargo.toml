@@ -1,0 +1,27 @@
+[package]
+name = "system-idle-time"
+version = "1.0.4"
+edition = "2024"
+authors = ["SpikeHD"]
+description = "A cross-platform Rust library for getting the last user input on the system."
+license = "MIT"
+repository = "https://github.com/SpikeHD/system-idle-time"
+keywords = ["system", "idle", "time", "cross-platform"]
+
+[target.'cfg(target_os = "macos")'.dependencies]
+core-foundation = "0.10"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_System_SystemInformation", "Win32_UI_Input_KeyboardAndMouse"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+zbus = { version = "5.12", optional = true }
+x11rb = { version = "0.13", features = ["screensaver"], optional = true }
+serde = { version = "1.0", optional = true }
+wayland-client = { version = "0.31", optional = true }
+wayland-protocols-plasma = { version = "0.3", features = ["client"], optional = true }
+
+[features]
+default = ["x11", "wayland"]
+wayland = ["dep:zbus", "dep:serde", "dep:wayland-client", "dep:wayland-protocols-plasma"]
+x11 = ["dep:x11rb"]

@@ -1,0 +1,4 @@
+<Solution>
+    <Project Path="Seyal.IntegrationTests/Seyal.IntegrationTests.csproj"/>
+    <Project Path="Seyal/Seyal.csproj"/>
+</Solution>

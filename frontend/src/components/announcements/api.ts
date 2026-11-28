@@ -1,0 +1,48 @@
+import type { SeyalFeaturesAnnouncementsCreateAnnouncementRequest } from '@/api/models';
+
+export type Audience = Pick<
+  SeyalFeaturesAnnouncementsCreateAnnouncementRequest,
+  'targetAllEmployees' | 'audienceGroups'
+>;
+
+export {
+  seyalFeaturesAnnouncementsGetAnnouncementsEndpoint as getManagementList,
+  seyalFeaturesAnnouncementsGetAnnouncementFeedEndpoint as getFeed,
+  seyalFeaturesAnnouncementsGetAnnouncementFeedItemEndpoint as getFeedItem,
+  seyalFeaturesAnnouncementsGetAnnouncementEndpoint as getManagementItem,
+  seyalFeaturesAnnouncementsGetAnnouncementAudienceOptionsEndpoint as getOptions,
+  seyalFeaturesAnnouncementsGetAnnouncementAudienceBranchesEndpoint as getBranches,
+  seyalFeaturesAnnouncementsGetAnnouncementAudienceDepartmentsEndpoint as getDepartments,
+  seyalFeaturesAnnouncementsGetAnnouncementAudienceDesignationsEndpoint as getDesignations,
+  seyalFeaturesAnnouncementsPreviewAnnouncementAudienceEndpoint as previewAudience,
+  seyalFeaturesAnnouncementsPreviewAnnouncementRecipientsEndpoint as previewRecipients,
+  seyalFeaturesAnnouncementsCreateAnnouncementEndpoint as createDraft,
+  seyalFeaturesAnnouncementsUpdateAnnouncementEndpoint as updateAnnouncement,
+  seyalFeaturesAnnouncementsPublishAnnouncementEndpoint as publishAnnouncement,
+  seyalFeaturesAnnouncementsCancelAnnouncementScheduleEndpoint as cancelSchedule,
+  seyalFeaturesAnnouncementsArchiveAnnouncementEndpoint as archiveAnnouncement,
+  seyalFeaturesAnnouncementsDeleteAnnouncementEndpoint as deleteAnnouncement,
+  seyalFeaturesAnnouncementsMarkAnnouncementReadEndpoint as markRead,
+  seyalFeaturesAnnouncementsAcknowledgeAnnouncementEndpoint as acknowledge,
+  seyalFeaturesAnnouncementsGetAnnouncementStatsEndpoint as getStats,
+  seyalFeaturesAnnouncementsGetAnnouncementRecipientsEndpoint as getRecipients,
+} from '@/api/endpoints/announcements/announcements';
+export type {
+  SeyalFeaturesAnnouncementsAnnouncementResponse as Announcement,
+  SeyalFeaturesAnnouncementsAnnouncementFeedResponse as FeedResponse,
+  SeyalFeaturesAnnouncementsCreateAnnouncementRequest as EditorInput,
+  SeyalFeaturesAnnouncementsAnnouncementAudienceGroupInput as AudienceGroupInput,
+  SeyalFeaturesAnnouncementsAnnouncementAudienceGroupCount as AudienceGroupCount,
+  SeyalFeaturesAnnouncementsAnnouncementAudiencePreviewInput as AudiencePreviewInput,
+  SeyalFeaturesAnnouncementsAnnouncementAudienceOptionsResponse as AudienceOptions,
+  SeyalFeaturesAnnouncementsAnnouncementTargetResponse as Target,
+  SeyalFeaturesAnnouncementsAnnouncementReceiptResponse as Receipt,
+  SeyalFeaturesAnnouncementsGetAnnouncementFeedEndpointParams as FeedParams,
+  SeyalFeaturesAnnouncementsGetAnnouncementsEndpointParams as ManagementParams,
+  SeyalFeaturesAnnouncementsGetAnnouncementRecipientsEndpointParams as RecipientParams,
+} from '@/api/models';
+export {
+  SeyalDomainEnumsAnnouncementPublicationFailure as PublicationFailure,
+  SeyalDomainEnumsAnnouncementStatus as Status,
+  SeyalDomainEnumsAnnouncementPriority as Priority,
+} from '@/api/models';

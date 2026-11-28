@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Seyal HRMS
+Comment=Seyal HRMS desktop application
+Exec=seyal-hrms
+Icon=seyal-hrms
+Terminal=false
+Categories=Office;
+StartupWMClass=com.shinorax.seyal.hrms

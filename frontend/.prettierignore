@@ -1,0 +1,9 @@
+node_modules/
+dist/
+bun.lock
+openapi.yaml
+schema.json
+src/api/endpoints/
+src/api/models/
+src-tauri/target/
+src-tauri/gen/

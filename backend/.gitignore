@@ -1,0 +1,9 @@
+bin/
+obj/
+/packages/
+riderModule.iml
+/_ReSharper.Caches/
+.idea/
+Seyal/appsettings.Development.json
+*.user
+Seyal/Generated

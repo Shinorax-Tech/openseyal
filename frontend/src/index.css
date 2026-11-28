@@ -1,0 +1,539 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import '@fontsource-variable/readex-pro';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-serif: 'Readex Pro Variable', 'Readex Pro', -apple-system, sans-serif;
+  --font-sans: 'Readex Pro Variable', 'Readex Pro', -apple-system, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+}
+
+@layer base {
+  :root {
+    /* Shared desktop width for every side sheet. */
+    --sheet-desktop-width: 50vw;
+
+    /* Dialog sizing policy. Side sheets use their own setting above. */
+    --dialog-one-width: 20vw;
+    --dialog-one-min-width: 24rem;
+    --dialog-two-width: 45vw;
+    --dialog-two-min-width: 44rem;
+    --dialog-three-width: 70vw;
+    --dialog-three-min-width: 64rem;
+    --dialog-wide-width: 90vw;
+    --dialog-wide-min-width: 64rem;
+    --dialog-viewport-gutter: 2rem;
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground;
+    font-weight: 400;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display,
+  .font-serif,
+  .font-heading {
+    font-family: var(--font-sans);
+    font-weight: 600;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Glassmorphism Utilities & Scrollbars */
+.glass-island {
+  background: rgba(248, 249, 249, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid #d5d9d8;
+  box-shadow:
+    0 4px 20px rgba(26, 40, 39, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.glass-pill {
+  background: rgba(242, 244, 243, 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid #d5d9d8;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(163, 159, 158, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(163, 159, 158, 0.55);
+}
+
+/* Sidebar Ultra-Slim Scrollbar */
+.sidebar-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.08) transparent;
+}
+
+.sidebar-scrollbar::-webkit-scrollbar {
+  width: 1.5px;
+}
+
+.sidebar-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 9999px;
+}
+
+.sidebar-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Multi-step Onboarding Smooth Animations */
+@keyframes stepSlideInRight {
+  from {
+    opacity: 0;
+    transform: translate3d(24px, 0, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes stepSlideInLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-24px, 0, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes popSuccess {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  70% {
+    transform: scale(1.05);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-step-in-right {
+  animation: stepSlideInRight 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-step-in-left {
+  animation: stepSlideInLeft 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pop-success {
+  animation: popSuccess 400ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+:root {
+  /* Canvas & Base Surfaces (neutral/0 & neutral/50) */
+  --background: #f8f9f9;
+  /* neutral/0 */
+  --foreground: #1a2827;
+  /* text/primary */
+
+  --card: #ffffff;
+  --card-foreground: #1a2827;
+
+  --popover: #ffffff;
+  --popover-foreground: #1a2827;
+
+  /* Primary Brand */
+  --primary: #d8552d;
+  /* brand/primary */
+  --primary-hover: #c74e2a;
+  /* brand/hover */
+  --primary-pressed: #b84827;
+  /* brand/pressed */
+  --primary-soft: #f5dbd3;
+  /* brand/soft */
+  --primary-foreground: #ffffff;
+
+  /* Secondary & Muted */
+  --secondary: #f2f4f3;
+  /* neutral/50 */
+  --secondary-foreground: #1a2827;
+
+  --muted: #f2f4f3;
+  /* neutral/50 */
+  --muted-foreground: #52605e;
+  /* text/secondary */
+
+  /* Accent (Soft brand tone) */
+  --accent: #f5dbd3;
+  /* brand/soft */
+  --accent-foreground: #b84827;
+  /* brand/pressed */
+
+  /* Semantic Feedback Tokens */
+  --destructive: #d82d3e;
+  /* semantic/error */
+  --destructive-foreground: #ffffff;
+  --destructive-soft: #f5d3d6;
+  /* semantic/error-soft */
+
+  --success: #2dd874;
+  /* semantic/success */
+  --success-foreground: #1a2827;
+  --success-soft: #d3f5e1;
+  /* semantic/success-soft */
+
+  --warning: #d8992d;
+  /* semantic/warning */
+  --warning-foreground: #1a2827;
+  --warning-soft: #f5e8d3;
+  /* semantic/warning-soft */
+
+  --info: #2db0d8;
+  /* semantic/info */
+  --info-foreground: #ffffff;
+  --info-soft: #d3edf5;
+  /* semantic/info-soft */
+
+  /* Borders & Focus Rings */
+  --border: #d5d9d8;
+  /* neutral/200 */
+  --input: #a3aaa9;
+  /* neutral/400 */
+  --ring: #d8552d;
+  /* brand/primary */
+
+  /* Charts */
+  --chart-1: #d8552d;
+  /* brand/primary */
+  --chart-2: #d8992d;
+  /* semantic/warning */
+  --chart-3: #1a2827;
+  /* text/primary */
+  --chart-4: #2dd874;
+  /* semantic/success */
+  --chart-5: #2db0d8;
+  /* semantic/info */
+
+  --radius: 0.875rem;
+
+  /* Sidebar */
+  --sidebar: #1a2827;
+  /* text/primary */
+  --sidebar-foreground: #d5d9d8;
+  /* neutral/200 */
+  --sidebar-primary: #d8552d;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #243433;
+  --sidebar-accent-foreground: #f8f9f9;
+  --sidebar-border: #2e3e3d;
+  --sidebar-ring: #d8552d;
+}
+
+.dark {
+  /* Inverted Surfaces */
+  --background: #131e1d;
+  /* Inverted canvas base */
+  --foreground: #f8f9f9;
+  /* neutral/0 */
+
+  --card: #1a2827;
+  /* text/primary surface */
+  --card-foreground: #f8f9f9;
+
+  --popover: #1a2827;
+  --popover-foreground: #f8f9f9;
+
+  /* Primary Brand (Slightly brightened for dark accessibility) */
+  --primary: #e0633c;
+  --primary-hover: #d8552d;
+  --primary-pressed: #c74e2a;
+  --primary-soft: #38241e;
+  --primary-foreground: #ffffff;
+
+  --secondary: #243433;
+  --secondary-foreground: #f8f9f9;
+
+  --muted: #21302f;
+  --muted-foreground: #a3aaa9;
+  /* neutral/400 */
+
+  --accent: #38241e;
+  --accent-foreground: #f5dbd3;
+
+  --destructive: #e04353;
+  --destructive-foreground: #ffffff;
+  --destructive-soft: #3b1b1e;
+
+  --success: #35e27d;
+  --success-foreground: #131e1d;
+  --success-soft: #143522;
+
+  --warning: #e2a437;
+  --warning-foreground: #131e1d;
+  --warning-soft: #3b2b16;
+
+  --info: #35bde5;
+  --info-foreground: #131e1d;
+  --info-soft: #162e3b;
+
+  --border: #2e3e3d;
+  --input: #3d504f;
+  --ring: #e0633c;
+
+  --chart-1: #e0633c;
+  --chart-2: #e2a437;
+  --chart-3: #d5d9d8;
+  --chart-4: #35e27d;
+  --chart-5: #35bde5;
+
+  --sidebar: #101918;
+  --sidebar-foreground: #a3aaa9;
+  --sidebar-primary: #e0633c;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1a2827;
+  --sidebar-accent-foreground: #f8f9f9;
+  --sidebar-border: #263635;
+  --sidebar-ring: #e0633c;
+}
+
+@theme inline {
+  --font-sans: 'Readex Pro Variable', 'Readex Pro', sans-serif;
+  --font-heading: 'Readex Pro Variable', 'Readex Pro', sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-soft: var(--info-soft);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-pressed: var(--primary-pressed);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Shared dialog layout policy. Breakpoints and grid thresholds live here too. */
+.dialog-content {
+  --dialog-width: var(--dialog-one-width);
+  --dialog-min-width: var(--dialog-one-min-width);
+  --dialog-column-budget: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  max-height: calc(var(--dialog-viewport-height, 100dvh) - var(--dialog-viewport-gutter));
+  top: calc(var(--dialog-viewport-top, 0px) + var(--dialog-viewport-height, 100dvh) / 2);
+  overflow: hidden;
+  container: dialog / inline-size;
+}
+
+.dialog-content[data-layout='two-column'] {
+  --dialog-width: var(--dialog-two-width);
+  --dialog-min-width: var(--dialog-two-min-width);
+  --dialog-column-budget: 2;
+}
+
+.dialog-content[data-layout='three-column'] {
+  --dialog-width: var(--dialog-three-width);
+  --dialog-min-width: var(--dialog-three-min-width);
+  --dialog-column-budget: 3;
+}
+
+.dialog-content[data-layout='wide'] {
+  --dialog-width: var(--dialog-wide-width);
+  --dialog-min-width: var(--dialog-wide-min-width);
+  --dialog-column-budget: 3;
+}
+
+@media (min-width: 768px) {
+  .dialog-content {
+    width: min(
+      calc(100vw - var(--dialog-viewport-gutter)),
+      max(var(--dialog-min-width), var(--dialog-width))
+    );
+  }
+}
+
+.dialog-body {
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.dialog-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  gap: 0;
+}
+
+.dialog-grid {
+  --dialog-available-columns: 1;
+  display: grid;
+  grid-template-columns: repeat(
+    min(
+      var(--dialog-section-columns, 3),
+      var(--dialog-column-budget),
+      var(--dialog-available-columns)
+    ),
+    minmax(0, 1fr)
+  );
+}
+
+.dialog-grid[data-columns='1'] {
+  --dialog-section-columns: 1;
+}
+.dialog-grid[data-columns='2'] {
+  --dialog-section-columns: 2;
+}
+.dialog-grid[data-columns='3'] {
+  --dialog-section-columns: 3;
+}
+.dialog-grid > * {
+  min-width: 0;
+}
+.dialog-span-full {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 768px) {
+  @container dialog (min-width: 38rem) {
+    .dialog-grid {
+      --dialog-available-columns: 2;
+    }
+    .dialog-grid > .dialog-span-two {
+      grid-column: span min(2, var(--dialog-column-budget), var(--dialog-section-columns, 3));
+    }
+  }
+  @container dialog (min-width: 58rem) {
+    .dialog-grid {
+      --dialog-available-columns: 3;
+    }
+  }
+}
+
+.dialog-footer {
+  flex-shrink: 0;
+  min-width: 0;
+  flex-direction: row;
+  flex-wrap: wrap;
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.dialog-footer > *,
+.dialog-footer button {
+  max-width: 100%;
+}
+
+.dialog-footer button {
+  height: auto;
+  min-height: 2.25rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.dialog-footer div {
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Extreme short viewports still allow all headings and actions to be reached. */
+.dialog-content > [data-slot$='header'],
+.dialog-content > header {
+  max-height: calc(var(--dialog-viewport-height, 100dvh) * 0.3);
+  overflow-y: auto;
+}
+.dialog-footer {
+  max-height: calc(var(--dialog-viewport-height, 100dvh) * 0.4);
+  overflow-y: auto;
+}
